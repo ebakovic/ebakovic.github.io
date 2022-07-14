@@ -83,7 +83,7 @@ author:
   name             : "Eric Baković"
   avatar           : "ebakovic.jpg"
   bio              : "Professor and Chair"
-  location         : "[http://linguistics.ucsd.edu](Linguistics)"
+  location         : [http://linguistics.ucsd.edu](Linguistics)
   employer         : "UC San Diego"
   pubmed           : # "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   googlescholar    : "https://scholar.google.com/citations?user=e2YH1hoAAAAJ&hl=en"
