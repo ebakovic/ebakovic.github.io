@@ -13,3 +13,14 @@ Open `index.html` directly in a browser, or run any static file server from this
 3. In the repository settings, enable GitHub Pages and choose the `main` branch / root folder.
 
 The `.nojekyll` file tells GitHub Pages to serve the site exactly as committed.
+
+## Works page
+
+The Works page is generated from `data/works.json`. The individual BibTeX files live in `bibtex/`, and the combined file is `bibtex/works.bib`.
+
+To rebuild them from an exported Google Docs HTML file:
+
+```sh
+python3 scripts/parse_works.py /path/to/works.html data/works.json
+python3 scripts/build_bibtex.py data/works.json bibtex
+```

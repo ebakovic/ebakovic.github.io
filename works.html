@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works | Eric Baković</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="index.html">[ˈɛɹɪk ˈbækəvɪʧ]</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="works.html">Works</a></li>
+          <li><a href="students.html">Students</a></li>
+          <li><a href="open-access.html">Open Access</a></li>
+          <li><a href="other.html">Other</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Works</h1>
+    <p class="lede">A searchable list of my publications, manuscripts, and presentations.</p>
+
+    <div class="works-tools">
+      <label class="visually-hidden" for="works-search">Search works</label>
+      <input id="works-search" type="search" placeholder="Search works" autocomplete="off">
+      <a class="button" href="bibtex/works.bib" download>Download all BibTeX</a>
+    </div>
+
+    <div id="works"></div>
+  </main>
+
+  <script>
+    const worksEl = document.getElementById('works');
+    const searchEl = document.getElementById('works-search');
+    let worksData = null;
+
+    function renderWorks(filter = '') {
+      const needle = filter.trim().toLowerCase();
+      worksEl.innerHTML = '';
+
+      worksData.sections.forEach(section => {
+        const entries = section.entries.filter(entry => {
+          return !needle || entry.text.toLowerCase().includes(needle);
+        });
+        if (!entries.length) return;
+
+        const sectionEl = document.createElement('section');
+        sectionEl.className = 'section';
+
+        const heading = document.createElement('h2');
+        heading.textContent = section.title;
+        sectionEl.appendChild(heading);
+
+        entries.forEach(entry => {
+          const item = document.createElement('article');
+          item.className = 'work-entry';
+          item.innerHTML = entry.citation;
+
+          const bibtex = document.createElement('a');
+          bibtex.className = 'bibtex-link';
+          bibtex.href = 'bibtex/' + entry.id + '.bib';
+          bibtex.textContent = '[BibTeX]';
+          item.appendChild(document.createTextNode(' '));
+          item.appendChild(bibtex);
+
+          sectionEl.appendChild(item);
+        });
+
+        worksEl.appendChild(sectionEl);
+      });
+    }
+
+    fetch('data/works.json')
+      .then(response => response.json())
+      .then(data => {
+        worksData = data;
+        renderWorks();
+      });
+
+    searchEl.addEventListener('input', () => renderWorks(searchEl.value));
+  </script>
+</body>
+</html>
