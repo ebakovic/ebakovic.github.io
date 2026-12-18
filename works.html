@@ -39,6 +39,7 @@
     const worksEl = document.getElementById('works');
     const searchEl = document.getElementById('works-search');
     let worksData = null;
+    let bibtexKeys = {};
 
     function renderWorks(filter = '') {
       const needle = filter.trim().toLowerCase();
@@ -65,7 +66,7 @@
           if (!section.title.toLowerCase().includes('presentation')) {
             const bibtex = document.createElement('a');
             bibtex.className = 'bibtex-link';
-            bibtex.href = 'bibtex/' + entry.id + '.bib';
+            bibtex.href = 'bibtex/' + (bibtexKeys[entry.id] || entry.id) + '.bib';
             bibtex.textContent = '[BibTeX]';
             item.appendChild(document.createTextNode(' '));
             item.appendChild(bibtex);
@@ -78,7 +79,12 @@
       });
     }
 
-    fetch('data/works.json')
+    fetch('bibtex/keys.json')
+      .then(response => response.json())
+      .then(keys => {
+        bibtexKeys = keys;
+        return fetch('data/works.json');
+      })
       .then(response => response.json())
       .then(data => {
         worksData = data;

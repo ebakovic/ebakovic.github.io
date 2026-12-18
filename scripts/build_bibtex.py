@@ -624,6 +624,7 @@ def main():
     data = json.loads(data_path.read_text())
     all_entries = []
     keys = []
+    keys_by_id = {}
     cache = load_cache()
 
     for section in data["sections"]:
@@ -669,7 +670,12 @@ def main():
             entry_key = bib_key({**entry, "fields": fields})
             keys.append(entry_key)
             bibtex = bibtex_entry(entry_key, entry_type, fields)
-            (output_dir / f"{entry['id']}.bib").write_text(bibtex)
+            keys_by_id[entry["id"]] = entry_key
+            bib_path = output_dir / f"{entry_key}.bib"
+            old_bib_path = output_dir / f"{entry['id']}.bib"
+            if old_bib_path != bib_path:
+                old_bib_path.unlink(missing_ok=True)
+            bib_path.write_text(bibtex)
             all_entries.append(bibtex)
 
     collisions = [key for key, count in Counter(keys).items() if count > 1]
@@ -678,6 +684,7 @@ def main():
         print(f"BibTeX key collisions: {', '.join(collisions)}", file=sys.stderr)
 
     (output_dir / "works.bib").write_text("\n".join(all_entries))
+    (output_dir / "keys.json").write_text(json.dumps(keys_by_id, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":
