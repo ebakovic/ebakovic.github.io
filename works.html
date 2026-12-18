@@ -62,12 +62,14 @@
           item.className = 'work-entry';
           item.innerHTML = entry.citation;
 
-          const bibtex = document.createElement('a');
-          bibtex.className = 'bibtex-link';
-          bibtex.href = 'bibtex/' + entry.id + '.bib';
-          bibtex.textContent = '[BibTeX]';
-          item.appendChild(document.createTextNode(' '));
-          item.appendChild(bibtex);
+          if (!section.title.toLowerCase().includes('presentation')) {
+            const bibtex = document.createElement('a');
+            bibtex.className = 'bibtex-link';
+            bibtex.href = 'bibtex/' + entry.id + '.bib';
+            bibtex.textContent = '[BibTeX]';
+            item.appendChild(document.createTextNode(' '));
+            item.appendChild(bibtex);
+          }
 
           sectionEl.appendChild(item);
         });
