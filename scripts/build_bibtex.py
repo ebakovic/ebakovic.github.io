@@ -81,11 +81,84 @@ MANUAL = {
         "note": "To appear",
         "year": "forthcoming",
     }),
+    "bakovi-eric-and-lev-blumenfeld-2024-a-formal-typology-of-process-interactions": ("article", {
+        "author": "Baković, Eric and Blumenfeld, Lev",
+        "title": "A formal typology of process interactions",
+        "journal": "Phonological Data and Analysis",
+        "volume": "6",
+        "number": "3",
+        "pages": "1-43",
+        "year": "2024",
+        "doi": "10.3765/pda.v6art3.83",
+    }),
+    "bakovi-eric-and-lev-blumenfeld-2019-rule-interaction-conversion-operations": ("article", {
+        "author": "Baković, Eric and Blumenfeld, Lev",
+        "title": "Rule interaction conversion operations",
+        "journal": "Loquens",
+        "volume": "6",
+        "number": "2",
+        "pages": "e062",
+        "year": "2019",
+        "doi": "10.3989/loquens.2019.062",
+    }),
+    "bakovi-eric-jeffrey-heinz-and-jonathan-rawski-2022-phonological-abstractness-in-": ("incollection", {
+        "author": "Baković, Eric and Heinz, Jeffrey and Rawski, Jonathan",
+        "title": "Phonological abstractness in the mental lexicon",
+        "editor": "Papafragou, Anna and Trueswell, John and Gleitman, Lila",
+        "booktitle": "The Oxford Handbook of the Mental Lexicon",
+        "publisher": "Oxford University Press",
+        "address": "Oxford",
+        "pages": "11-32",
+        "year": "2022",
+        "doi": "10.1093/oxfordhb/9780198845003.013.14",
+    }),
+    "bakovi-eric-1998-spanish-codas-and-overapplication": ("incollection", {
+        "author": "Baković, Eric",
+        "title": "Spanish codas and overapplication",
+        "editor": "Schwegler, Armin and Tranel, Bernard and Uribe-Etxebarria, Miriam",
+        "booktitle": "Romance Linguistics: Theoretical Perspectives",
+        "publisher": "John Benjamins",
+        "address": "Amsterdam/Philadelphia",
+        "pages": "13-23",
+        "year": "1998",
+        "doi": "10.1075/cilt.160.03bak",
+    }),
+    "bakovi-eric-2009-abstractness-and-motivation-in-phonological-theory": ("article", {
+        "author": "Baković, Eric",
+        "title": "Abstractness and motivation in phonological theory",
+        "journal": "Studies in Hispanic and Lusophone Linguistics",
+        "volume": "2",
+        "number": "1",
+        "pages": "183-198",
+        "year": "2009",
+        "doi": "10.1515/shll-2009-1041",
+    }),
+    "bakovi-eric-2017-review-of-harmonic-grammar-and-harmonic-serialism": ("article", {
+        "author": "Baković, Eric",
+        "title": "Review of Harmonic Grammar and Harmonic Serialism",
+        "journal": "Phonology",
+        "volume": "34",
+        "number": "3",
+        "pages": "651-658",
+        "year": "2017",
+        "doi": "10.1017/S0952675717000318",
+    }),
+    "bakovi-eric-2017-apparent-sufficiently-similar-degemination-in-catalan-is-due-to": ("inproceedings", {
+        "author": "Baković, Eric",
+        "title": "Apparent “sufficiently similar” degemination in Catalan is due to coalescence",
+        "booktitle": "Proceedings of the 91st Annual Meeting of the Linguistic Society of America",
+        "volume": "2",
+        "number": "1",
+        "pages": "4",
+        "year": "2017",
+        "doi": "10.3765/plsa.v2i0.4037",
+    }),
     "bakovi-eric-and-lev-blumenfeld-2018-overapplication-conversion": ("incollection", {
         "author": "Baković, Eric and Blumenfeld, Lev",
         "title": "Overapplication conversion",
         "editor": "Bennett, Ryan and Angeles, Andrew and Brasoveanu, Adrian and Buckley, Dhyana and Kalivoda, Nick and Kawahara, Shigeto and McGuire, Grant and Padgett, Jaye",
         "booktitle": "Hana-bana: A Festschrift for Junko Itô and Armin Mester",
+        "publisher": "University of California, Santa Cruz",
         "address": "Santa Cruz, CA",
         "year": "2018",
     }),
@@ -160,7 +233,7 @@ MANUAL = {
         "pages": "45-51",
         "year": "2002",
     }),
-    "bakovi-eric-and-colin-wilson-2001-transparency-strict-locality-and-targeted-constraints": ("inproceedings", {
+    "bakovi-eric-and-colin-wilson-2001-transparency-strict-locality-and-targeted-cons": ("inproceedings", {
         "author": "Baković, Eric and Wilson, Colin",
         "title": "Transparency, strict locality, and targeted constraints",
         "booktitle": "Proceedings of WCCFL 19",
@@ -191,7 +264,7 @@ MANUAL = {
     }),
     "keer-edward-and-eric-bakovi-1999-have-faith-in-syntax": ("inproceedings", {
         "author": "Keer, Edward and Baković, Eric",
-        "title": "Have Faith in syntax",
+        "title": "Have faith in syntax",
         "booktitle": "Proceedings of WCCFL 16",
         "publisher": "CSLI Publications",
         "address": "Stanford, CA",
@@ -201,7 +274,7 @@ MANUAL = {
     }),
     "bakovi-eric-1997-quantitative-adjustments-in-yupik": ("inproceedings", {
         "author": "Baković, Eric",
-        "title": "Quantitative adjustments In Yupik",
+        "title": "Quantitative adjustments in Yupik",
         "booktitle": "Proceedings of WCCFL 15",
         "publisher": "CSLI Publications",
         "address": "Stanford, CA",
@@ -265,6 +338,8 @@ MANUAL = {
         "author": "Baković, Eric",
         "title": "When harmony fails, markedness prevails",
         "booktitle": "DougSchrift: A Collection of Squibs and Puzzles presented to Doug Pulleyblank",
+        "publisher": "University of British Columbia",
+        "address": "Vancouver, BC",
         "year": "2025",
     }),
     "meinhardt-eric-anna-mai-eric-bakovi-and-adam-g-2021-on-the-proper-treatment-of-w": ("incollection", {
@@ -272,6 +347,8 @@ MANUAL = {
         "title": "On the proper treatment of weak determinism: Subsequentiality and simultaneous application in phonological maps",
         "editor": "Jung, Dukho and Demir, Neşe and Kaldhol, Nina Hagen and Chai, Yuan",
         "booktitle": "San Diego Linguistics Papers 9",
+        "publisher": "Department of Linguistics, UC San Diego",
+        "address": "San Diego, CA",
         "year": "2021",
     }),
     "mccollum-adam-g-2018-the-expressivity-of-segmental-phonology-and-the-definition-": ("unpublished", {
@@ -285,6 +362,7 @@ MANUAL = {
         "title": "Four distributional arguments",
         "editor": "Baković, Eric",
         "booktitle": "Short ’schrift for Alan Prince",
+        "publisher": "princeshortschrift.wordpress.com",
         "year": "2015",
     }),
     "bakovi-eric-2011-william-f-shipley-1921-2011": ("article", {
@@ -300,6 +378,8 @@ MANUAL = {
         "title": "Vowel harmony and stem identity",
         "editor": "Kirby, James and Li, Alex and McPherson, Erin and Rohde, Hannah and Rose, Sharon and Tsujimura, Mimu",
         "booktitle": "San Diego Linguistics Papers 1",
+        "publisher": "Department of Linguistics, UC San Diego",
+        "address": "San Diego, CA",
         "year": "2003",
     }),
     "bakovi-eric-2000-the-conspiracy-of-turkish-vowel-harmony": ("incollection", {
@@ -307,6 +387,8 @@ MANUAL = {
         "title": "The conspiracy of Turkish vowel harmony",
         "editor": "Chung, Sandra and McCloskey, James and Sanders, Nathan",
         "booktitle": "Jorge Hankamer WebFest",
+        "publisher": "University of California, Santa Cruz",
+        "address": "Santa Cruz, CA",
         "year": "2000",
     }),
     "bakovi-eric-1999-deletion-insertion-and-symmetrical-identity": ("incollection", {
@@ -314,6 +396,8 @@ MANUAL = {
         "title": "Deletion, insertion, and symmetrical identity",
         "editor": "Vaux, Bert and Kuno, Susumu",
         "booktitle": "Harvard Working Papers in Linguistics 7",
+        "publisher": "Department of Linguistics, Harvard University",
+        "address": "Cambridge, MA",
         "pages": "27-38",
         "year": "1999",
     }),
@@ -322,6 +406,8 @@ MANUAL = {
         "title": "Unbounded stress and factorial typology",
         "editor": "Artstein, Ron and Holler, Madeline",
         "booktitle": "Rutgers Linguistics Working Papers 1",
+        "publisher": "Department of Linguistics, Rutgers University",
+        "address": "New Brunswick, NJ",
         "pages": "15-28",
         "year": "1998",
     }),
@@ -446,6 +532,15 @@ MANUAL = {
     }),
 }
 
+CACHE_PATH = Path(__file__).parent.parent / "bibtex-cache.json"
+
+
+def load_cache():
+    try:
+        return json.loads(CACHE_PATH.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+
 
 def ascii_slug(value):
     value = unicodedata.normalize("NFKD", value)
@@ -529,6 +624,7 @@ def main():
     data = json.loads(data_path.read_text())
     all_entries = []
     keys = []
+    cache = load_cache()
 
     for section in data["sections"]:
         if "presentation" in section["title"].lower():
@@ -542,16 +638,23 @@ def main():
 
             if doi:
                 try:
-                    fields = parse_bibtex(doi_bibtex(doi))
+                    raw = doi_bibtex(doi)
+                    if not raw:
+                        raise ValueError("empty DOI response")
+                    fields = parse_bibtex(raw)
                     if section["title"] in ("Conference proceedings", "Book chapters") and "booktitle" not in fields and "journal" in fields:
                         fields["booktitle"] = fields.pop("journal")
                 except Exception as exc:
-                    print(f"DOI fetch failed for {entry['id']}: {exc}", file=sys.stderr)
+                    cached = cache.get(entry["id"], "")
+                    if cached:
+                        fields = parse_bibtex(cached)
+                    else:
+                        print(f"DOI fetch failed for {entry['id']}: {exc}", file=sys.stderr)
 
             if entry["id"] in MANUAL:
                 manual_type, manual_fields = MANUAL[entry["id"]]
                 entry_type = manual_type
-                fields.update(manual_fields)
+                fields = manual_fields
 
             if not fields:
                 fields = {
