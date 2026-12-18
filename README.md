@@ -18,6 +18,8 @@ The `.nojekyll` file tells GitHub Pages to serve the site exactly as committed.
 
 The Works page is generated from `data/works.json`. The individual BibTeX files live in `bibtex/`, and the combined file is `bibtex/works.bib`.
 
+The `academicpages/` folder contains an alternate static version styled after the old AcademicPages template.
+
 Individual BibTeX filenames use their citation keys; `bibtex/keys.json` maps each `works.json` entry to its BibTeX key.
 
 To rebuild them from an exported Google Docs HTML file:
