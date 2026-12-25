@@ -290,13 +290,68 @@ a:hover {
 }
 
 .advisee {
-  border-top: 1px solid var(--line);
-  padding: 1.1rem 0;
+  background: #fcfcfc;
+  border: 1px solid #e6e6e6;
+  border-radius: 5px;
+  margin-bottom: 0.85rem;
 }
 
-.advisee:first-child {
-  border-top: none;
-  padding-top: 0;
+.advisee summary {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.advisee summary::-webkit-details-marker {
+  display: none;
+}
+
+.advisee summary::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.advisee[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.advisee summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.advisee summary img {
+  display: block;
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.advisee-title h3 {
+  margin: 0;
+}
+
+.advisee-title .advisee-meta {
+  margin: 0.15rem 0 0;
+}
+
+.advisee-details {
+  padding: 0 0.9rem 0.9rem 116px;
+  border-top: 1px solid #ececec;
+  margin-top: 0;
+}
+
+.advisee-details ul {
+  margin: 0.9rem 0 0;
 }
 
 .advisee-meta {
@@ -305,7 +360,7 @@ a:hover {
 }
 
 .advisee ul {
-  margin: 0.5rem 0 0;
+  margin: 0;
   padding-left: 1.2rem;
 }
 
