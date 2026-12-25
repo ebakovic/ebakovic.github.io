@@ -289,46 +289,61 @@ a:hover {
   border: 0;
 }
 
-.advisee {
+.drawer {
   background: #fcfcfc;
   border: 1px solid #e6e6e6;
   border-radius: 5px;
-  margin-bottom: 0.85rem;
+  padding: 1rem;
 }
 
-.advisee summary {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.9rem;
+.drawer summary {
+  color: var(--accent);
   cursor: pointer;
-  list-style: none;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
-.advisee summary::-webkit-details-marker {
+.drawer summary::-webkit-details-marker {
   display: none;
 }
 
-.advisee summary::after {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: rotate(45deg);
-  content: "";
+.drawer summary:hover {
+  text-decoration: underline;
 }
 
-.advisee[open] summary::after {
-  transform: rotate(-135deg);
-}
-
-.advisee summary:focus-visible {
+.drawer summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.advisee summary img {
+.drawer-content {
+  margin-top: 0.75rem;
+}
+
+.drawer-content > :first-child {
+  margin-top: 0;
+}
+
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.student {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  background: #fcfcfc;
+  border: 1px solid #e6e6e6;
+  border-radius: 5px;
+  padding: 0.9rem;
+  break-inside: avoid;
+}
+
+.student img {
   display: block;
   width: 90px;
   height: 90px;
@@ -336,31 +351,18 @@ a:hover {
   border-radius: 4px;
 }
 
-.advisee-title h3 {
+.student-body h3 {
   margin: 0;
 }
 
-.advisee-title .advisee-meta {
+.student-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
   margin: 0.15rem 0 0;
 }
 
-.advisee-details {
-  padding: 0 0.9rem 0.9rem 116px;
-  border-top: 1px solid #ececec;
-  margin-top: 0;
-}
-
-.advisee-details ul {
-  margin: 0.9rem 0 0;
-}
-
-.advisee-meta {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.advisee ul {
-  margin: 0;
+.student ul {
+  margin: 0.5rem 0 0;
   padding-left: 1.2rem;
 }
 
@@ -417,6 +419,10 @@ blockquote cite {
   }
 
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .students-grid {
     grid-template-columns: 1fr;
   }
 }
