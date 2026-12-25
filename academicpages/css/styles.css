@@ -334,6 +334,9 @@ a:hover {
 .student {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-areas:
+    "photo identity"
+    "details details";
   gap: 1rem;
   align-items: start;
   background: #fcfcfc;
@@ -343,12 +346,17 @@ a:hover {
   break-inside: avoid;
 }
 
-.student img {
+.student-photo {
+  grid-area: photo;
   display: block;
   width: 90px;
   height: 90px;
   object-fit: cover;
   border-radius: 4px;
+}
+
+.student-body {
+  grid-area: identity;
 }
 
 .student-body h3 {
@@ -361,8 +369,9 @@ a:hover {
   margin: 0.15rem 0 0;
 }
 
-.student ul {
-  margin: 0.5rem 0 0;
+.student-details {
+  grid-area: details;
+  margin: 0;
   padding-left: 1.2rem;
 }
 
@@ -419,10 +428,6 @@ blockquote cite {
   }
 
   .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .students-grid {
     grid-template-columns: 1fr;
   }
 }
