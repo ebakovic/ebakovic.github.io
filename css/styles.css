@@ -298,9 +298,18 @@ a:hover {
   margin: 0.15rem 0 0;
 }
 
-.student-details {
+.student-details-drawer {
   flex-basis: 100%;
-  margin: 0;
+  margin-top: 0.25rem;
+}
+
+.student-details-drawer summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.student-details-drawer ul {
+  margin: 0.5rem 0 0;
   padding-left: 1.2rem;
 }
 
