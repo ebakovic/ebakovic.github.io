@@ -166,6 +166,19 @@ a:hover {
   border-bottom: none;
 }
 
+.link-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
 .work-entry {
   margin: 0 0 1.25rem;
   max-width: 78ch;
