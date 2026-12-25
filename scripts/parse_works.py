@@ -9,19 +9,21 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 
 class InlineHTMLParser(HTMLParser):
-    def __init__(self):
+    def __init__(self, styles=None):
         super().__init__(convert_charrefs=True)
         self.out = []
         self.format_stack = []
+        self.styles = styles or {}
 
     def handle_starttag(self, tag, attrs):
         if tag == "span":
             classes = set(dict(attrs).get("class", "").split())
+            declarations = " ".join(self.styles.get(class_name, "") for class_name in classes)
             opened = []
-            if "c9" in classes or "c6" in classes or "c7" in classes:
+            if "font-style:italic" in declarations:
                 self.out.append("<i>")
                 opened.append("</i>")
-            if "c14" in classes:
+            if "vertical-align:super" in declarations:
                 self.out.append("<sup>")
                 opened.append("</sup>")
             self.format_stack.append(opened)
@@ -62,8 +64,15 @@ def clean_url(url):
     return url
 
 
-def clean_html(raw):
-    parser = InlineHTMLParser()
+def google_style_map(raw):
+    return {
+        class_name: declarations
+        for class_name, declarations in re.findall(r"\.([A-Za-z0-9_-]+)\{([^}]+)\}", raw)
+    }
+
+
+def clean_html(raw, styles=None):
+    parser = InlineHTMLParser(styles)
     parser.feed(raw)
     return "".join(parser.out).strip()
 
@@ -84,6 +93,7 @@ def main():
     source = Path(sys.argv[1])
     output = Path(sys.argv[2])
     raw = source.read_text()
+    styles = google_style_map(raw)
     entries = []
     section = None
     for match in re.finditer(r"<(h2|p)\b.*?</\1>", raw, re.S):
@@ -110,7 +120,7 @@ def main():
             "section": section or "Works",
             "year": year,
             "text": text,
-            "citation": clean_html(raw_html),
+            "citation": clean_html(raw_html, styles),
         })
 
     grouped = []
