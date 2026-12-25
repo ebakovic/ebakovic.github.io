@@ -12,15 +12,30 @@ class InlineHTMLParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.out = []
-        self.link = None
+        self.format_stack = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "span":
+            classes = set(dict(attrs).get("class", "").split())
+            opened = []
+            if "c9" in classes or "c6" in classes or "c7" in classes:
+                self.out.append("<i>")
+                opened.append("</i>")
+            if "c14" in classes:
+                self.out.append("<sup>")
+                opened.append("</sup>")
+            self.format_stack.append(opened)
+            return
         if tag == "a":
             href = dict(attrs).get("href", "")
             self.link = clean_url(href)
             self.out.append('<a href="' + html.escape(self.link, quote=True) + '">')
 
     def handle_endtag(self, tag):
+        if tag == "span":
+            for closing in reversed(self.format_stack.pop()):
+                self.out.append(closing)
+            return
         if tag == "a":
             self.out.append("</a>")
             self.link = None
@@ -39,10 +54,11 @@ class TextParser(HTMLParser):
 
 
 def clean_url(url):
-    if url.startswith("https://www.google.com/url?"):
+    while url.startswith("https://www.google.com/url?"):
         query = parse_qs(urlparse(url).query)
-        if "q" in query:
-            return unquote(query["q"][0])
+        if "q" not in query:
+            break
+        url = unquote(query["q"][0])
     return url
 
 
