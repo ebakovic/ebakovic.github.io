@@ -174,8 +174,8 @@ a:hover {
 
 .star-links {
   position: relative;
-  width: min(280px, 100%);
-  aspect-ratio: 1 / 1.1;
+  width: min(320px, 100%);
+  aspect-ratio: 1 / 0.85;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -188,34 +188,34 @@ a:hover {
 
 .star-links li.star-a {
   left: 50%;
-  top: 5%;
+  top: 0;
 }
 
 .star-links li.star-b {
-  left: 8%;
-  top: 50%;
+  left: 10%;
+  top: 45%;
 }
 
 .star-links li.star-c {
-  left: 92%;
-  top: 50%;
+  left: 90%;
+  top: 45%;
 }
 
 .star-links li.star-d {
   left: 30%;
-  top: 82%;
+  top: 75%;
 }
 
 .star-links li.star-e {
   left: 70%;
-  top: 82%;
+  top: 75%;
 }
 
 .star-links a {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -229,8 +229,8 @@ a:hover {
 }
 
 .star-links .site-icon {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
 }
 
 .work-entry {
