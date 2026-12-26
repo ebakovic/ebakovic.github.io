@@ -172,11 +172,65 @@ a:hover {
   gap: 0.55rem;
 }
 
+.star-links {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 1 / 1.1;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.star-links li {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.star-links li.star-a {
+  left: 50%;
+  top: 5%;
+}
+
+.star-links li.star-b {
+  left: 8%;
+  top: 50%;
+}
+
+.star-links li.star-c {
+  left: 92%;
+  top: 50%;
+}
+
+.star-links li.star-d {
+  left: 30%;
+  top: 82%;
+}
+
+.star-links li.star-e {
+  left: 70%;
+  top: 82%;
+}
+
+.star-links a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
 .site-icon {
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
   object-fit: contain;
+}
+
+.star-links .site-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .work-entry {
