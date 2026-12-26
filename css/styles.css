@@ -374,6 +374,53 @@ a:hover {
   margin-bottom: 1rem;
 }
 
+.oa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oa-grid > li {
+  min-width: 0;
+}
+
+.oa-drawer summary h3 {
+  margin: 0;
+}
+
+.oa-drawer summary h3::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 0.25em solid transparent;
+  border-bottom: 0.25em solid transparent;
+  border-left: 0.35em solid var(--accent);
+  margin-right: 0.5rem;
+  transform-origin: 25% 50%;
+  transition: transform 0.2s ease;
+}
+
+.oa-drawer[open] summary h3::before {
+  transform: rotate(90deg);
+}
+
+.oa-drawer summary .date {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.oa-drawer[open] summary {
+  margin-bottom: 0.75rem;
+}
+
 .students-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -482,6 +529,10 @@ a:hover {
   }
 
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oa-grid {
     grid-template-columns: 1fr;
   }
 
