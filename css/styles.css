@@ -236,6 +236,12 @@ a:hover {
   font: inherit;
 }
 
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .button {
   display: inline-block;
   padding: 0.65rem 0.9rem;
@@ -301,6 +307,23 @@ a:hover {
 
 .drawer-content > :first-child {
   margin-top: 0;
+}
+
+.works-drawer {
+  margin: 0 0 1rem;
+  padding: 1rem 1.5rem;
+}
+
+.works-drawer summary {
+  margin: -0.5rem -0.75rem;
+}
+
+.works-drawer summary h2 {
+  margin: 0;
+}
+
+.works-drawer[open] summary {
+  margin-bottom: 1rem;
 }
 
 .students-grid {

@@ -24,7 +24,10 @@
   </header>
 
   <main>
-    <h1>Works</h1>
+    <div class="page-heading">
+      <h1>Works</h1>
+      <button id="works-open-all" class="button" type="button">Open all</button>
+    </div>
     <p class="lede">A searchable list of my publications, manuscripts, and presentations.</p>
 
     <div class="works-tools">
@@ -53,12 +56,16 @@
         });
         if (!entries.length) return;
 
-        const sectionEl = document.createElement('section');
-        sectionEl.className = 'section';
+        const sectionEl = document.createElement('details');
+        sectionEl.className = 'drawer works-drawer';
+        sectionEl.open = Boolean(needle);
 
+        const summary = document.createElement('summary');
+        summary.className = 'drawer-summary';
         const heading = document.createElement('h2');
         heading.textContent = section.title;
-        sectionEl.appendChild(heading);
+        summary.appendChild(heading);
+        sectionEl.appendChild(summary);
 
         entries.forEach(entry => {
           const item = document.createElement('article');
@@ -94,6 +101,12 @@
       });
 
     searchEl.addEventListener('input', () => renderWorks(searchEl.value));
+
+    document.getElementById('works-open-all').addEventListener('click', () => {
+      worksEl.querySelectorAll('.works-drawer').forEach(drawer => {
+        drawer.open = true;
+      });
+    });
   </script>
 </body>
 </html>
