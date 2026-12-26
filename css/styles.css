@@ -193,12 +193,12 @@ a:hover {
 
 .star-links li.star-b {
   left: 10%;
-  top: 45%;
+  top: 37.5%;
 }
 
 .star-links li.star-c {
   left: 90%;
-  top: 45%;
+  top: 37.5%;
 }
 
 .star-links li.star-d {
@@ -216,9 +216,21 @@ a:hover {
   place-items: center;
   width: 56px;
   height: 56px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  position: relative;
+  z-index: 1;
+}
+
+.star-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
 }
 
 .site-icon {
@@ -229,8 +241,8 @@ a:hover {
 }
 
 .star-links .site-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
 }
 
 .work-entry {
