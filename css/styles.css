@@ -121,6 +121,21 @@ a:hover {
   color: var(--muted);
 }
 
+.home-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.home-photo {
+  flex: 0 0 auto;
+  width: clamp(120px, 18vw, 180px);
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
 .meta-line {
   font-size: 0.95rem;
   color: var(--muted);
@@ -564,6 +579,14 @@ a:hover {
 
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-heading {
+    gap: 1rem;
+  }
+
+  .home-photo {
+    width: 110px;
   }
 
   .oa-grid {
