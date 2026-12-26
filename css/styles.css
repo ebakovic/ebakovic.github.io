@@ -121,16 +121,16 @@ a:hover {
   color: var(--muted);
 }
 
-.home-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
+.home-header {
+  position: relative;
+  padding-right: 8.45rem;
 }
 
 .home-photo {
-  flex: 0 0 auto;
-  width: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8.45rem;
   height: 8.45rem;
   border-radius: 8px;
   object-fit: cover;
@@ -581,11 +581,13 @@ a:hover {
     grid-template-columns: 1fr;
   }
 
-  .home-heading {
+  .home-header {
     gap: 1rem;
+    padding-right: 6.95rem;
   }
 
   .home-photo {
+    width: 6.95rem;
     height: 6.95rem;
   }
 
