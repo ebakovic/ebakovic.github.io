@@ -41,6 +41,7 @@
     const searchEl = document.getElementById('works-search');
     let worksData = null;
     let bibtexKeys = {};
+    const noBibtexIds = new Set(['alber-birgit-2015-2015']);
 
     function renderWorks(filter = '') {
       const needle = filter.trim().toLowerCase();
@@ -61,10 +62,10 @@
 
         entries.forEach(entry => {
           const item = document.createElement('article');
-          item.className = 'work-entry';
+          item.className = 'work-entry' + (noBibtexIds.has(entry.id) ? ' work-review' : '');
           item.innerHTML = entry.citation;
 
-          if (!section.title.toLowerCase().includes('presentation')) {
+          if (!section.title.toLowerCase().includes('presentation') && !noBibtexIds.has(entry.id)) {
             const bibtex = document.createElement('a');
             bibtex.className = 'bibtex-link';
             bibtex.href = 'bibtex/' + (bibtexKeys[entry.id] || entry.id) + '.bib';

@@ -21,17 +21,11 @@ SECTION_TYPE = {
 }
 
 
+NO_BIBTEX_IDS = {
+    "alber-birgit-2015-2015",
+}
+
 MANUAL = {
-    "alber-birgit-2015-2015": ("article", {
-        "author": "Alber, Birgit",
-        "title": "Review of Blocking and complementarity in phonological theory",
-        "journal": "Phonology",
-        "volume": "32",
-        "number": "2",
-        "pages": "326-336",
-        "year": "2015",
-        "doi": "10.1017/S0952675715000196",
-    }),
     "bakovi-eric-2000-2000": ("phdthesis", {
         "author": "Baković, Eric",
         "title": "Harmony, Dominance and Control",
@@ -632,6 +626,9 @@ def main():
             continue
 
         for entry in section["entries"]:
+            if entry["id"] in NO_BIBTEX_IDS:
+                continue
+
             doi_match = re.search(r"doi:([^\s\[\]]+)", entry["text"])
             doi = doi_match.group(1).rstrip(".") if doi_match else ""
             fields = {}
