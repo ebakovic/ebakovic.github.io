@@ -26,7 +26,7 @@
   <main>
     <div class="page-heading">
       <h1>Works</h1>
-      <button id="works-open-all" class="button" type="button">Open all</button>
+      <button id="works-open-all" class="button works-toggle" type="button" aria-expanded="false" aria-label="Toggle all sections" title="Toggle all sections"></button>
     </div>
     <p class="lede">A searchable list of my publications, manuscripts, and presentations.</p>
 
@@ -86,6 +86,8 @@
 
         worksEl.appendChild(sectionEl);
       });
+
+      updateToggleState();
     }
 
     fetch('bibtex/keys.json')
@@ -102,10 +104,24 @@
 
     searchEl.addEventListener('input', () => renderWorks(searchEl.value));
 
-    document.getElementById('works-open-all').addEventListener('click', () => {
-      worksEl.querySelectorAll('.works-drawer').forEach(drawer => {
-        drawer.open = true;
+    const openAllButton = document.getElementById('works-open-all');
+
+    function updateToggleState() {
+      const drawers = [...worksEl.querySelectorAll('.works-drawer')];
+      const allOpen = drawers.length > 0 && drawers.every(drawer => drawer.open);
+      openAllButton.setAttribute('aria-expanded', String(allOpen));
+    }
+
+    openAllButton.addEventListener('click', () => {
+      const drawers = [...worksEl.querySelectorAll('.works-drawer')];
+      const allOpen = drawers.length > 0 && drawers.every(drawer => drawer.open);
+      drawers.forEach(drawer => {
+        drawer.open = !allOpen;
       });
+      updateToggleState();
+    });
+
+    worksEl.addEventListener('toggle', updateToggleState, true);
     });
   </script>
 </body>
