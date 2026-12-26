@@ -184,7 +184,7 @@ a:hover {
 .profile-links li {
   display: flex;
   align-items: center;
-  min-height: 2.8em;
+  min-height: 2.75em;
 }
 
 .profile-links a {
