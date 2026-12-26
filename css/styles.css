@@ -265,6 +265,9 @@ a:hover {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
+  color: var(--accent);
+  font-size: 1.65rem;
+  line-height: 1;
 }
 
 .works-toggle::before {
