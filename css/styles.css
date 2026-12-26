@@ -300,6 +300,14 @@ a:hover {
   transform: rotate(90deg);
 }
 
+.pdf-frame {
+  width: 100%;
+  height: max(600px, calc(100vh - 9rem));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
 .bibtex-link {
   font-size: 0.9rem;
 }
