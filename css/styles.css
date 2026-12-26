@@ -130,8 +130,8 @@ a:hover {
 
 .home-photo {
   flex: 0 0 auto;
-  width: clamp(120px, 18vw, 180px);
-  height: auto;
+  width: auto;
+  height: 8.45rem;
   border-radius: 8px;
   object-fit: cover;
 }
@@ -586,7 +586,7 @@ a:hover {
   }
 
   .home-photo {
-    width: 110px;
+    height: 6.95rem;
   }
 
   .oa-grid {
