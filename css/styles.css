@@ -292,6 +292,10 @@ a:hover {
   display: none;
 }
 
+.drawer summary {
+  list-style: none;
+}
+
 .drawer summary:hover {
   text-decoration: underline;
 }
@@ -320,6 +324,23 @@ a:hover {
 
 .works-drawer summary h2 {
   margin: 0;
+}
+
+.works-drawer summary h2::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 0.25em solid transparent;
+  border-bottom: 0.25em solid transparent;
+  border-left: 0.35em solid var(--accent);
+  margin-right: 0.5rem;
+  transform-origin: 25% 50%;
+  transition: transform 0.2s ease;
+}
+
+.works-drawer[open] summary h2::before {
+  transform: rotate(90deg);
 }
 
 .works-drawer[open] summary {
