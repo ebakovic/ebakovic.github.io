@@ -146,11 +146,9 @@ a:hover {
 }
 
 .card-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   align-self: stretch;
-  min-height: 100%;
 }
 
 .grid {
