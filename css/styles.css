@@ -355,6 +355,24 @@ a:hover {
   list-style: none;
 }
 
+.drawer summary.drawer-link::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 0.25em solid transparent;
+  border-bottom: 0.25em solid transparent;
+  border-left: 0.35em solid var(--accent);
+  margin-right: 0.5rem;
+  vertical-align: 0.1em;
+  transform-origin: 25% 50%;
+  transition: transform 0.2s ease;
+}
+
+.drawer[open] summary.drawer-link::before {
+  transform: rotate(90deg);
+}
+
 .drawer summary:hover {
   text-decoration: underline;
 }
